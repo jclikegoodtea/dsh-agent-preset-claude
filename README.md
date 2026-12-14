@@ -1,6 +1,6 @@
 # dsh-agent-preset-claude
 
-> 版本 0.2.0 ｜ 面向 DeepSeek Harness 0.3.0-rc.1 ｜ MIT ｜ 源码：<https://github.com/jclikegoodtea/dsh-agent-preset-claude>
+> 版本 0.2.1 ｜ 面向 DeepSeek Harness 0.3.0-rc.1 ｜ MIT ｜ 源码：<https://github.com/jclikegoodtea/dsh-agent-preset-claude>
 
 给 DeepSeek Harness 增加**两个**「Claude 行为版」Agent 预设，装一个包、出两个，各自独立出现在下拉里：
 
@@ -29,7 +29,7 @@ PTC 版多做的事只有一件：把执行根换成 `tool-registry-ptc`，工�
 
 **工作产出语言**：`# Communicating with the user` 段开头规定，汇报、说明、结论、计划用精炼、准确、可读的中文，不长篇大论、不循环论证；代码、命令、路径、标识符与引用原文保持原样；用户或项目要求其它语言时跟随。这一句只管工作内容怎么写，不规定说话风格。
 
-**与人设的关系**：本预设占用的正是 `deployment:persona-prefix`——DSH 里放「部署人设」的那一段。选中它，这一段就整段换成行为提示词，**随预设携带的人设与行为约定会被顶掉**（老鲸鱼预设写在这一段的规矩同理）。工作区层面的 `# 工作区人设` 是另一段，由 `dsh-workspace-persona` 这类插件注入，不会被删：实测两个会话的系统提示前三块是「身份行（48 字）→ `# 工作区人设`（545 字）→ 行为提示词（17,696 字）」。角色语气还在，但干活时的分寸由行为提示词说了算；Claude 版没有「人设只作用于首句、尾句」这种限定条款，语气比 Codex 版放得开。
+**与人设的关系**：本预设占用系统提示里的 `deployment:persona-prefix`（部署人设那一格）。如果你在这一格里放了自定义的 AI 人设——自己的插件也好、改配置也好——会和这段行为提示词冲突：同一个位置只能有一段文字，装上本预设后由行为提示词接管，原来的人设被顶掉。想让人设和行为提示词并存，把人设放到另一个 `name` 的提示词段里。
 
 ## 提示词的来源
 
