@@ -1,0 +1,57 @@
+{
+  "name": "dsh-agent-preset-claude",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "一包两个 Claude 行为预设：Claude-Std-lite（原生执行根）与 Claude-PTC-lite（PTC 执行根）；工具集在 standard 上精简，工具描述保持官方默认",
+  "license": "MIT",
+  "author": "JClikeGoodTea",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jclikegoodtea/dsh-agent-preset-claude.git"
+  },
+  "homepage": "https://github.com/jclikegoodtea/dsh-agent-preset-claude#readme",
+  "bugs": {
+    "url": "https://github.com/jclikegoodtea/dsh-agent-preset-claude/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-preset",
+    "deepseek-harness",
+    "agent-preset",
+    "claude",
+    "ptc"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./prompt-text.js": "./prompt-text.js",
+    "./presets/*.patch.yml": "./presets/*.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "prompt-text.js",
+    "presets/*.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "verify.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./presets/claude-std-lite.patch.yml",
+        "./presets/claude-ptc-lite.patch.yml"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude behavior presets (two)",
+    "description": "Adds two Agent presets: Claude-Std-lite on the host's native execution root, and Claude-PTC-lite on PTC (the model only sees run_code directly and calls every other tool from inside the program). Both follow Claude Code's working style: investigate before acting, finish the whole task, avoid self-invented blockers, and scale verification to the weight of the task. The tool list mirrors DSH 0.3.0 standard minus scheduled tasks, workflow and subagent_fork; tool descriptions and compaction stay official."
+  }
+}

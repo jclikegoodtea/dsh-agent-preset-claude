@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude 行为预设（两个）",
+    "description": "新增两个 Agent 预设：Claude-Std-lite 用宿主原生执行根，Claude-PTC-lite 换成 PTC（模型只直接看到 run_code，其余工具在程序里调用）。作业方式都取自 Claude Code：先调研后动手、整件任务做完再停、不自造阻塞、验证按任务分量控制。工具集在 DSH 0.3.0 的 standard 预设上精简，工具描述与压缩保持官方默认。"
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="claudePresetInk" x1="9" y1="8" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E08A6E"/>
+      <stop offset="1" stop-color="#BF5B3C"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#claudePresetInk)" stroke-width="3.2" stroke-linecap="round">
+    <path d="M18 7.6 L18 28.4"/>
+    <path d="M8.7 12.6 L27.3 23.4"/>
+    <path d="M8.7 23.4 L27.3 12.6"/>
+  </g>
+</svg>
