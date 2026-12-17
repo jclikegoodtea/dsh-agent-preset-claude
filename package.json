@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-preset-claude",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "一包两个 Claude 行为预设：Claude-Std-lite（原生执行根）与 Claude-PTC-lite（PTC 执行根）；工具集在 standard 上精简，工具描述保持官方默认",
   "license": "MIT",

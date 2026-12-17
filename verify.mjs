@@ -66,6 +66,10 @@ for (const marker of [
   'The size of a task is not a reason to check in first',
   'Match verification depth to the weight of the task',
   'Report what actually happened, not what you intended',
+  '# Browser work',
+  'When this session is not in full-access mode',
+  'cua_run_code, or cua when offered',
+  'never bypass a user denial',
 ]) {
   assert.ok(persona.text.includes(marker), `正文缺少关键段：${marker}`);
 }

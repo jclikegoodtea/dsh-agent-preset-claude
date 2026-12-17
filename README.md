@@ -1,6 +1,6 @@
 # dsh-agent-preset-claude
 
-> 版本 0.2.1 ｜ 面向 DeepSeek Harness 0.3.0-rc.1 ｜ MIT ｜ 源码：<https://github.com/jclikegoodtea/dsh-agent-preset-claude>
+> 版本 0.2.2 ｜ 面向 DeepSeek Harness 0.3.0-rc.1 ｜ MIT ｜ 源码：<https://github.com/jclikegoodtea/dsh-agent-preset-claude>
 
 给 DeepSeek Harness 增加**两个**「Claude 行为版」Agent 预设，装一个包、出两个，各自独立出现在下拉里：
 
@@ -19,7 +19,7 @@
 
 | 系统提示的段 | 两个预设都一致 |
 |---|---|
-| `deployment:persona-prefix`（部署人设） | 换成按 Claude Code 行为规范重写的行为提示词，约 17 KB（97 行） |
+| `deployment:persona-prefix`（部署人设） | 换成按 Claude Code 行为规范重写的行为提示词，约 18 KB（101 行） |
 | `harness:identity`（"You are an AI agent powered by …"） | 不动 |
 | 工具描述 | 不动 |
 | 压缩策略 | 不动 |
@@ -31,16 +31,23 @@ PTC 版多做的事只有一件：把执行根换成 `tool-registry-ptc`，工�
 
 **与人设的关系**：本预设占用系统提示里的 `deployment:persona-prefix`（部署人设那一格）。如果你在这一格里放了自定义的 AI 人设——自己的插件也好、改配置也好——会和这段行为提示词冲突：同一个位置只能有一段文字，装上本预设后由行为提示词接管，原来的人设被顶掉。想让人设和行为提示词并存，把人设放到另一个 `name` 的提示词段里。
 
+## 0.2.2：浏览器工作优先使用 CUA
+
+针对受限权限（非 full-access）会话中模型偶尔改走 Edge 无头模式、在沙箱里碰壁的问题，在 `# Browser work` 加入一条选型规则：需要打开或操作网页时，直接使用本会话可用的 computer-use 工具（`cua_run_code`，或在提供 `cua` 时用它）；只有 CUA 不可用，或某条 CUA 路线失败且无法恢复时，才改用其他获准办法；用户拒绝的权限不得绕过。
+
+规则不枚举其他浏览器方式，也不重复宿主的“后台优先、少打扰”指引——CUA 手册已要求从最不打扰的 Level 4 开始。本版只新增这段行为提示词并同步校验断言，未改工具清单或执行机制；这一版尚未实测。
+
 ## 提示词的来源
 
 正文以 Claude Code 2.1.334 的系统提示为底（本机 CLI 里取出的 2.1.334 / 2.1.325 / 2.1.331 三份请求体互校），把变量解析成字面量，删掉 DSH 没有的能力（hooks、输出样式、记忆、artifacts、Chrome、协调器、自治循环），再按 DSH 的工具集把工具相关的说法改写到本预设保留的官方工具描述上。
 
-逐段比对的结果：正文 17,696 字符里，8,925 字符（按段落计 50.7%）与 Claude Code 2.1.334 的系统提示逐字相同。不逐字的部分是：
+逐段比对的结果：正文 18,042 字符里，8,925 字符（约占 49.5%）与 Claude Code 2.1.334 的系统提示逐字相同。不逐字的部分是：
 
 - 开头两句：对外身份句，以及安全测试与 URL 两句的改写；
 - `# DeepSeek Harness environment`：为 DSH 写的一段（并行读取、后台任务、工作区规则、审批范围）；
 - `# Communicating with the user` 首段：工作产出语言规定（2026-12-14 加）；`Lead with the outcome` 改成「第一句带内容的话」给出结论，好让人设开头排在它前面（2026-12-14 改）；
 - `# Finishing work` 末段：验证深度按任务分量控制（2026-12-02 加）；
+- `# Browser work`：为 DSH 写的浏览器/CUA 选型规则（2026-12-18 加）；
 - `# Code style`、`# Executing actions with care`、`# Corrections`：压缩改写。
 
 宿主段本来就不归预设所有，这里也不复制它们：工具用法、Git 规程、不可信输入、样式这几段由 DSH 宿主自己的提示词提供，删掉副本不改变它们在会话里的存在。
@@ -115,7 +122,7 @@ dsh --profile probe --from-default-profile web --patch '<本包>\presets\claude-
 
 ## 已知限制
 
-- 正文约 17 KB（97 行），是 persona 段里偏长的一档，每个请求都要付这笔固定成本。
+- 正文约 18 KB（101 行），是 persona 段里偏长的一档，每个请求都要付这笔固定成本。
 - 本包只提供**行为层**。工具描述保持官方，工具本身的指导仍以宿主为准；这是刻意的取舍，见上文「它改了什么」。
 - 只在 Windows 上实测；macOS / Linux 未测。
 - 本版还没有实测数据。
@@ -123,7 +130,7 @@ dsh --profile probe --from-default-profile web --patch '<本包>\presets\claude-
 
 ## 出处与许可
 
-行为正文中有 8,925 字符（按段落计 50.7%）与 Claude Code 2.1.334 的系统提示逐字相同，其余按 DSH 语义改写或新增；Claude Code 独有的能力（hooks、输出样式、记忆、artifacts、Chrome、协调器、自治循环）与 DSH 不存在的工具已去掉。
+行为正文中有 8,925 字符（约占 49.5%）与 Claude Code 2.1.334 的系统提示逐字相同，其余按 DSH 语义改写或新增；Claude Code 独有的能力（hooks、输出样式、记忆、artifacts、Chrome、协调器、自治循环）与 DSH 不存在的工具已去掉。
 
 Claude Code 的系统提示文本版权归 Anthropic；本包的 MIT 许可覆盖插件代码（`index.js`、`prompt-text.js`、`verify.mjs`、补丁结构），不构成对上游文本的再授权。对外发布前请确认这一点，或把逐字部分改写掉。工具机制仍由 DSH 各工具插件各自贡献。
 
@@ -143,6 +150,8 @@ dsh plugin --profile desktop remove dsh-agent-preset-claude
 
 ## English summary
 
-`dsh-agent-preset-claude` adds two Agent presets to DeepSeek Harness from one package: **Claude-Std-lite** (`claude-std-lite`, host-native execution) and **Claude-PTC-lite** (`claude-ptc-lite`, execution through `tool-registry-ptc`, the way the shipped `ptc` preset differs from `standard`). Both replace the deployment persona section with a behaviour prompt derived from Claude Code 2.1.334 — 8,925 of its 17,696 characters are verbatim upstream text, the rest is rewritten for DSH — and leave the harness identity line in place; DSH tool descriptions, compaction, and plan mode stay untouched. Their child plugin lists are byte-identical apart from the PTC execution root, and they share one prompt file. The tool list mirrors the DSH 0.3.0 `standard` preset without scheduled tasks, workflows, subagent forks, and the plugin-market tool.
+`dsh-agent-preset-claude` adds two Agent presets to DeepSeek Harness from one package: **Claude-Std-lite** (`claude-std-lite`, host-native execution) and **Claude-PTC-lite** (`claude-ptc-lite`, execution through `tool-registry-ptc`, the way the shipped `ptc` preset differs from `standard`). Both replace the deployment persona section with a behaviour prompt derived from Claude Code 2.1.334 — 8,925 of its 18,042 characters are verbatim upstream text, the rest is rewritten for DSH — and leave the harness identity line in place; DSH tool descriptions, compaction, and plan mode stay untouched. Their child plugin lists are byte-identical apart from the PTC execution root, and they share one prompt file. The tool list mirrors the DSH 0.3.0 `standard` preset without scheduled tasks, workflows, subagent forks, and the plugin-market tool.
+
+Version 0.2.2 adds a Browser work rule for sandboxed sessions: when not in full-access mode and a task needs a browser, use the session's computer-use tools directly; if CUA is unavailable or cannot recover, continue with another permitted approach and never bypass a user denial. It does not enumerate browser alternatives or repeat the host's background-first CUA guidance. This revision has not been benchmarked.
 
 Install with `dsh plugin --profile desktop add dsh-agent-preset-claude`, restart DSH, then pick "Claude-Std-lite" or "Claude-PTC-lite" in Settings → Agent presets from a blank session. No runtime dependencies, no build step, no local paths. Requires DSH `>=0.3.0-rc.1 <0.4.0-0`. The Claude Code system prompt remains Anthropic's copyrighted text; this package's MIT license covers the plugin code only.
